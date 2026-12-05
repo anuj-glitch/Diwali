@@ -3,187 +3,453 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For My Beautiful Nikki ❤️</title>
 
 <style>
 * { box-sizing: border-box; }
 
+:root {
+  --pink: #ff91c4;
+  --purple: #9d72d8;
+  --dark: #100b20;
+}
+
 body {
   margin: 0;
-  min-height: 100vh;
-  overflow-x: hidden;
-  background: radial-gradient(circle at top, #40204f, #130d27 75%);
+  background: var(--dark);
   color: white;
-  font-family: 'Trebuchet MS', sans-serif;
+  font-family: Georgia, serif;
   text-align: center;
+  overflow-x: hidden;
+}
+
+button {
+  border: 1px solid #ffffff55;
+  border-radius: 30px;
+  padding: 13px 24px;
+  background: linear-gradient(45deg,#ed549f,#a86be0);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .3s;
+  margin: 8px;
+}
+
+button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 25px #ff8cc5;
 }
 
 h1 {
-  font-size: clamp(2.3rem, 8vw, 4.5rem);
-  color: #ffb6d9;
-  text-shadow: 0 0 25px #ff3f9d;
-  animation: glow 2s infinite alternate;
+  font-size: clamp(35px,8vw,58px);
+  color: #ffb9da;
+  text-shadow: 0 0 25px #ff4b9c;
 }
 
-@keyframes glow {
-  to { text-shadow: 0 0 40px #ff65b5; }
+h2 { color: #ffc1df; }
+
+p { line-height: 1.8; }
+
+.section {
+  padding: 75px 18px;
+  max-width: 850px;
+  margin: auto;
 }
 
-.subtitle { color: #ffe0ef; font-size: 1.2rem; }
+.hidden {
+  display: none !important;
+}
 
-.container {
-  padding: 45px 15px;
-  position: relative;
-  z-index: 2;
+.small {
+  color: #d9c5e9;
+  font-size: 14px;
+}
+
+/* INTRO */
+
+#intro {
+  min-height: 100vh;
+  padding: 55px 15px;
+  background: radial-gradient(circle at top,#49234f,#100b20 75%);
 }
 
 .cake {
   position: relative;
-  width: 220px;
-  height: 170px;
-  margin: 100px auto 30px;
+  width: 230px;
+  height: 190px;
+  margin: 110px auto 35px;
 }
 
 .layer {
   position: absolute;
-  left: 10px;
-  width: 200px;
   height: 65px;
   border-radius: 12px;
-  background: linear-gradient(#ffb4ce, #ff6caa);
-  box-shadow: 0 7px 15px #0005;
+  box-shadow: 0 8px 20px #0005;
 }
 
-.layer.bottom { bottom: 0; }
-.layer.middle {
-  bottom: 55px;
-  left: 25px;
-  width: 170px;
-  background: linear-gradient(#fff0f5, #ff91c0);
+.bottom {
+  width: 220px;
+  left: 5px;
+  bottom: 0;
+  background: linear-gradient(#ffb2d0,#ef5797);
 }
-.layer.top {
-  bottom: 105px;
-  left: 45px;
-  width: 130px;
-  height: 48px;
-  background: #ffd2e4;
+
+.middle {
+  width: 180px;
+  left: 25px;
+  bottom: 55px;
+  background: linear-gradient(#fff0f7,#ff8fbd);
+}
+
+.top {
+  width: 135px;
+  left: 47px;
+  bottom: 108px;
+  height: 50px;
+  background: #ffd6e8;
 }
 
 .candle {
   position: absolute;
-  bottom: 150px;
+  bottom: 155px;
   left: 50%;
   transform: translateX(-50%);
-  width: 13px;
-  height: 48px;
+  height: 52px;
+  width: 14px;
   background: repeating-linear-gradient(
-    45deg, #fff, #fff 5px, #ff65a7 5px, #ff65a7 10px
+    45deg,white 0 5px,#ff62a6 5px 10px
   );
   border-radius: 4px;
 }
 
 .flame {
   position: absolute;
-  width: 19px;
-  height: 27px;
-  background: radial-gradient(ellipse at bottom, #fff 5%, #ffe76b 40%, #ff781f 75%);
-  border-radius: 50% 50% 40% 40%;
-  top: -27px;
+  width: 20px;
+  height: 29px;
+  top: -29px;
   left: -3px;
-  box-shadow: 0 0 20px #ffbd44;
-  animation: flicker .15s infinite alternate;
-  transform-origin: bottom;
+  background: radial-gradient(
+    ellipse at bottom,white 5%,#ffe96c 40%,#ff741b 80%
+  );
+  border-radius: 50%;
+  box-shadow: 0 0 25px #ffb52e;
+  animation: flicker .13s infinite alternate;
 }
 
 @keyframes flicker {
-  from { transform: rotate(-5deg) scale(1); }
-  to { transform: rotate(5deg) scale(1.1); }
+  from { transform: rotate(-6deg) scale(.95); }
+  to { transform: rotate(6deg) scale(1.08); }
 }
 
-.candle.out .flame {
-  display: none;
+.candle.extinguish .flame {
+  animation: extinguish .55s forwards;
+}
+
+@keyframes extinguish {
+  50% { transform: scale(1.5,.4); opacity: .7; }
+  100% { transform: scale(0); opacity: 0; }
 }
 
 .smoke {
-  display: none;
   position: absolute;
-  top: -45px;
-  left: 3px;
-  color: #ddd;
-  font-size: 24px;
-  animation: smoke 1.5s forwards;
+  top: -42px;
+  left: -4px;
+  opacity: 0;
+  font-size: 25px;
 }
 
-.candle.out .smoke { display: block; }
+.extinguish .smoke {
+  animation: smoke 2s forwards .3s;
+}
 
 @keyframes smoke {
-  to { transform: translateY(-45px) scale(2); opacity: 0; }
+  to { opacity: 0; transform: translateY(-45px) scale(2); }
 }
 
-button {
-  border: none;
-  border-radius: 30px;
-  padding: 14px 25px;
-  margin: 10px;
-  background: linear-gradient(45deg, #ff4c9b, #ff8ac2);
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-  box-shadow: 0 0 20px #ff4c9b66;
-  transition: .3s;
-}
-
-button:hover { transform: scale(1.08); }
-
-#letter {
-  display: none;
-  max-width: 420px;
+#status {
+  color: #ffd5e8;
+  font-size: 17px;
   margin: 25px auto;
-  padding: 25px;
-  border-radius: 20px;
-  background: #fff0f6;
-  color: #70234d;
   line-height: 1.8;
-  animation: appear 1s;
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+/* FLOATING HEARTS */
 
 .heart {
   position: fixed;
   bottom: -30px;
-  animation: floatUp linear forwards;
-  pointer-events: none;
   z-index: 1;
+  pointer-events: none;
+  animation: float 8s linear forwards;
 }
 
-@keyframes floatUp {
-  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 
-#status { color: #ffd5e8; margin: 15px; }
+/* LETTER */
 
-#confetti {
+#darkness {
   position: fixed;
   inset: 0;
+  background: #05030d;
+  opacity: 0;
   pointer-events: none;
+  z-index: 4;
+  transition: opacity 2s;
+}
+
+#letter {
+  position: fixed;
+  z-index: 6;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-45%) scale(.8);
+  width: min(88%,430px);
+  padding: 30px 23px;
+  background: linear-gradient(145deg,#fff0f7,#ffd3e7);
+  color: #71234e;
+  border-radius: 24px;
+  box-shadow: 0 0 60px #ff4b9c77;
+  opacity: 0;
+  visibility: hidden;
+  transition: 1.5s;
+  line-height: 1.8;
+}
+
+#letter.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%,-50%) scale(1);
+}
+
+/* OUR LITTLE UNIVERSE */
+
+#universe {
+  position: relative;
+  background: radial-gradient(circle,#29204d,#100b20);
+  overflow: hidden;
+  border-radius: 30px;
+  min-height: 500px;
+}
+
+.stars {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  max-width: 600px;
+  margin: 35px auto;
+}
+
+.star {
+  background: transparent;
+  border: none;
+  font-size: 38px;
+  animation: starGlow 2s infinite alternate;
+  padding: 15px;
+}
+
+.star:hover {
+  transform: scale(1.3) rotate(15deg);
+}
+
+@keyframes starGlow {
+  to { filter: drop-shadow(0 0 15px #fff); }
+}
+
+#compliment {
+  min-height: 75px;
+  padding: 15px;
+  color: #ffcae3;
+  font-size: 19px;
+}
+
+/* MEMORY LANE */
+
+#memory {
+  background: linear-gradient(180deg,#20142f,#100b20);
+  border-radius: 30px;
+}
+
+.slideshow {
+  position: relative;
+  width: min(90%,500px);
+  margin: 35px auto;
+  min-height: 330px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  animation: photoIn 1.2s;
+}
+
+.slide.active { display: block; }
+
+.slide img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 22px;
+  border: 3px solid #ffb4d7;
+  box-shadow: 0 0 30px #ff72b4;
+}
+
+.slide p {
+  color: #ffc9e2;
+  font-size: 17px;
+}
+
+@keyframes photoIn {
+  from { opacity: 0; transform: scale(.93) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* MYSTERY GIFTS */
+
+.gifts {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  max-width: 650px;
+  margin: 40px auto;
+}
+
+.gift {
+  padding: 25px 8px;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#51285e,#291b48);
+  border: 1px solid #ff9dc8;
+  cursor: pointer;
+  font-size: 45px;
+  transition: .4s;
+}
+
+.gift:hover {
+  transform: translateY(-12px) rotate(-4deg);
+  box-shadow: 0 0 30px #ff78b8;
+}
+
+.gift span {
+  display: block;
+  font-size: 13px;
+  margin-top: 10px;
+  color: #ffd5e8;
+}
+
+#giftMessage {
+  color: #ffc4df;
+  font-size: 20px;
+  min-height: 90px;
+  margin: 20px auto;
+  max-width: 500px;
+}
+
+/* VIRTUAL HUG */
+
+#hug {
+  background: radial-gradient(circle,#482448,#100b20);
+  border-radius: 30px;
+  padding: 70px 15px;
+}
+
+#hugHeart {
+  font-size: 90px;
+  display: inline-block;
+  cursor: pointer;
+  filter: drop-shadow(0 0 20px #ff4c9c);
+  transition: transform .7s;
+}
+
+#hugHeart.hugging {
+  animation: hug 1.6s forwards;
+}
+
+@keyframes hug {
+  0% { transform: scale(1); }
+  35% { transform: scale(2.5); }
+  65% { transform: scale(2.1); }
+  100% { transform: scale(1.3); }
+}
+
+#hugMessage {
+  min-height: 70px;
+  color: #ffc5e0;
+  font-size: 19px;
+}
+
+/* FINAL NIGHT SKY */
+
+#final {
+  display: none;
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at bottom,#29204f,#080817 75%);
+  overflow: hidden;
+  padding: 100px 20px;
+}
+
+#final h1 {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(30px,7vw,52px);
+}
+
+#finalMessage {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: 35px auto;
+  font-size: 22px;
+  color: #ffe0f0;
+  line-height: 2;
+}
+
+.skyStar {
+  position: absolute;
+  color: white;
+  animation: skyGlow 2s infinite alternate;
+}
+
+@keyframes skyGlow {
+  to { opacity: .3; transform: scale(.6); }
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
   z-index: 5;
+  pointer-events: none;
+}
+
+@media(max-width:500px) {
+  .stars { gap: 5px; }
+  .star { font-size: 30px; }
+  .gifts { gap: 7px; }
+  .gift { font-size: 35px; }
 }
 </style>
 </head>
 
 <body>
-<canvas id="confetti"></canvas>
 
-<div class="container">
+<div id="darkness"></div>
+<canvas id="fireworks"></canvas>
+
+<!-- 1. BIRTHDAY INTRO -->
+
+<div id="intro">
   <h1>Happy Birthday ❤️</h1>
-  <p class="subtitle">To the most beautiful part of my world...</p>
+  <p>A little magic, made just for you...</p>
 
-  <h2 id="name">My Love, Nikki 💗</h2>
+  <h2>My Beautiful Nikki 🌸</h2>
 
   <div class="cake">
     <div class="layer bottom"></div>
@@ -197,218 +463,614 @@ button:hover { transform: scale(1.08); }
   </div>
 
   <h2>Make a wish, sweetheart! ✨</h2>
-  <p id="status">Take a deep breath and blow out your candle! 🕯️</p>
 
-  <button onclick="startMic()">🎤 Blow into your microphone</button>
-  <button onclick="blowCandle()">💨 Blow the candle</button>
+  <p id="status">
+    Close your eyes, make a beautiful wish...
+    <br>
+    And blow into your candle. 🕯️
+    <br><br>
+    I'm listening... ❤️
+  </p>
+</div>
 
-  <br>
+<!-- 2. SECRET LETTER -->
 
-  <button onclick="toggleMusic()" id="musicBtn">
-    🎵 Play romantic music
+<div id="letter">
+  <h2>A Secret Just For You 💌</h2>
+
+  <p>
+    If I could make one wish today,
+    it wouldn't be for a gift, money,
+    or anything in this world.
+  </p>
+
+  <p>
+    It would be that life always gives you
+    reasons to smile, courage to chase
+    your dreams, and peace in your heart.
+  </p>
+
+  <p>
+    I hope you never lose that beautiful
+    little spark that makes you YOU.
+  </p>
+
+  <h2>Happy Birthday, My Love! ❤️</h2>
+
+  <button onclick="beginJourney()">
+    There's more for you... ✨
   </button>
+</div>
 
-  <br>
+<!-- EVERYTHING AFTER CANDLE -->
 
-  <button onclick="showLetter()">💌 Open your surprise</button>
+<div id="journey" class="hidden">
 
-  <div id="letter">
-    <h2>For You, My Love ❤️</h2>
-    Every candle represents a wish I have for you.
-    Every star represents a beautiful moment waiting
-    to happen in your life.
+  <!-- 3. OUR LITTLE UNIVERSE -->
+
+  <section class="section" id="universe">
+    <h1>Our Little Universe 🌌</h1>
+
+    <p>
+      Somewhere in this infinite universe,
+      there is a person who makes my world special.
+    </p>
+
+    <p>Tap the stars and discover something... ✨</p>
+
+    <div class="stars">
+      <button class="star" onclick="compliment(0)">⭐</button>
+      <button class="star" onclick="compliment(1)">✨</button>
+      <button class="star" onclick="compliment(2)">🌟</button>
+      <button class="star" onclick="compliment(3)">💫</button>
+      <button class="star" onclick="compliment(4)">⭐</button>
+      <button class="star" onclick="compliment(5)">✨</button>
+    </div>
+
+    <div id="compliment">
+      Your little universe is waiting...
+    </div>
+  </section>
+
+  <!-- 4. MEMORY LANE -->
+
+  <section class="section" id="memory">
+    <h1>Our Memory Lane 📸</h1>
+
+    <p>
+      Some moments deserve to live forever.
+      Here are a few of mine. ❤️
+    </p>
+
+    <div class="slideshow">
+
+      <div class="slide active">
+        <img src="photos/photo1.jpg" alt="Our memory 1">
+        <p>One of my favourite moments with you ❤️</p>
+      </div>
+
+      <div class="slide">
+        <img src="photos/photo2.jpg" alt="Our memory 2">
+        <p>Wish we could pause time here... 🌸</p>
+      </div>
+
+      <div class="slide">
+        <img src="photos/photo3.jpg" alt="Our memory 3">
+        <p>Another little piece of happiness. 💗</p>
+      </div>
+
+      <div class="slide">
+        <img src="photos/photo4.jpg" alt="Our memory 4">
+        <p>More beautiful memories to come. 🌙</p>
+      </div>
+
+    </div>
+
+    <button onclick="changeSlide(-1)">← Previous</button>
+    <button onclick="changeSlide(1)">Next →</button>
+
+    <p class="small">Our story is still being written... ❤️</p>
+  </section>
+
+  <!-- 5. MYSTERY GIFTS -->
+
+  <section class="section">
+    <h1>Choose Your Surprise 🎁</h1>
+
+    <p>
+      Three little gifts. No idea what's inside!
+    </p>
+
+    <div class="gifts">
+
+      <div class="gift" onclick="openGift(0)">
+        🎁
+        <span>Gift No. 1</span>
+      </div>
+
+      <div class="gift" onclick="openGift(1)">
+        🎀
+        <span>Gift No. 2</span>
+      </div>
+
+      <div class="gift" onclick="openGift(2)">
+        💝
+        <span>Gift No. 3</span>
+      </div>
+
+    </div>
+
+    <div id="giftMessage">
+      Pick a box, beautiful! 💗
+    </div>
+  </section>
+
+  <!-- 6. VIRTUAL HUG -->
+
+  <section class="section" id="hug">
+    <h1>A Little Hug From Me 🤗</h1>
+
+    <p>
+      Sometimes words aren't enough.
+      So here's a hug, delivered through the screen.
+    </p>
+
+    <div id="hugHeart" onclick="giveHug()">❤️</div>
+
+    <div id="hugMessage">
+      Tap this heart to receive your hug. 🥰
+    </div>
+  </section>
+
+  <!-- 7. FINAL SURPRISE -->
+
+  <section class="section">
+    <h1>One Last Little Surprise 🌙</h1>
+
+    <p>
+      Before you go, I have one final wish for you...
+    </p>
+
+    <button onclick="showFinal()">
+      Open your final surprise ✨
+    </button>
+  </section>
+
+</div>
+
+<!-- FINAL ANIMATED SKY -->
+
+<div id="final">
+  <h1>For You, My Beautiful Nikki ❤️</h1>
+
+  <div id="finalMessage">
+    If I could make one wish,
+    it would be to see you happy every day.
 
     <br><br>
 
-    I don't need a perfect world.
-    I just wish that your world is filled with
-    laughter, peace, adventures and endless happiness.
+    May your life be filled with beautiful
+    surprises, endless curiosity, peaceful
+    mornings and magical nights.
 
     <br><br>
 
-    Keep smiling, keep shining and never stop being you.
+    Keep shining, my favourite star. ✨
 
-    <h2>Happy Birthday, Beautiful! 💗</h2>
-    Forever sending you love. ❤️
+    <br><br>
+
+    Happy Birthday! ❤️
   </div>
+
+  <p style="position:relative;z-index:2">
+    The universe is a little more beautiful because you're in it. 🌌
+  </p>
 </div>
 
 <script>
+
+// =================================
+// 1. MICROPHONE CANDLE DETECTION
+// =================================
+
 let blown = false;
-let audioCtx;
-let musicOscillators = [];
-let musicPlaying = false;
+let stream = null;
 
-function blowCandle() {
-  if (blown) return;
-  blown = true;
+async function startListening() {
+  const status = document.getElementById("status");
 
-  document.getElementById("candle").classList.add("out");
-  document.getElementById("status").innerText =
-    "Your wish is on its way to the universe! ✨❤️";
-
-  playBlowSound();
-  celebrate();
-}
-
-function playBlowSound() {
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const buffer = ctx.createBuffer(1, ctx.sampleRate * 0.7, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-
-  for (let i = 0; i < data.length; i++) {
-    data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
-  }
-
-  const source = ctx.createBufferSource();
-  const gain = ctx.createGain();
-
-  source.buffer = buffer;
-  gain.gain.value = 0.18;
-
-  source.connect(gain);
-  gain.connect(ctx.destination);
-  source.start();
-}
-
-async function startMic() {
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
-    const ctx = new AudioContext();
-    const mic = ctx.createMediaStreamSource(stream);
-    const analyser = ctx.createAnalyser();
-    analyser.fftSize = 256;
-    mic.connect(analyser);
-
-    const values = new Uint8Array(analyser.frequencyBinCount);
-    document.getElementById("status").innerText =
-      "Microphone ready! Blow now! 💨";
-
-    let hits = 0;
-
-    function detect() {
-      if (blown) {
-        stream.getTracks().forEach(t => t.stop());
-        ctx.close();
-        return;
-      }
-
-      analyser.getByteTimeDomainData(values);
-
-      let volume = 0;
-      for (const value of values) {
-        volume = Math.max(volume, Math.abs(value - 128));
-      }
-
-      if (volume > 32) hits++;
-      else hits = Math.max(0, hits - 1);
-
-      if (hits > 5) {
-        stream.getTracks().forEach(t => t.stop());
-        ctx.close();
-        blowCandle();
-        return;
-      }
-
-      requestAnimationFrame(detect);
-    }
-
-    detect();
-
-  } catch (error) {
-    document.getElementById("status").innerText =
-      "Microphone permission unavailable. Use the blow button instead.";
-  }
-}
-
-function showLetter() {
-  document.getElementById("letter").style.display = "block";
-  document.getElementById("letter").scrollIntoView({behavior:"smooth"});
-  celebrate();
-}
-
-function toggleMusic() {
-  if (musicPlaying) {
-    musicOscillators.forEach(o => {
-      try { o.stop(); } catch(e) {}
-    });
-    musicOscillators = [];
-    musicPlaying = false;
-    document.getElementById("musicBtn").innerText = "🎵 Play romantic music";
+  if (!navigator.mediaDevices?.getUserMedia) {
+    status.innerText =
+      "Please open this page using HTTPS in Chrome to enable microphone access.";
     return;
   }
 
-  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  audioCtx.resume();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false
+      }
+    });
 
-  // Original gentle synthesized melody
-  const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 392];
-  notes.forEach((freq, i) => {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+    const audioContext = new AudioContext();
+    await audioContext.resume();
 
-    osc.type = "sine";
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0, audioCtx.currentTime + i * 0.45);
-    gain.gain.linearRampToValueAtTime(0.09, audioCtx.currentTime + i * 0.45 + 0.05);
-    gain.gain.setTargetAtTime(0, audioCtx.currentTime + i * 0.45 + 0.3, 0.1);
+    const mic = audioContext.createMediaStreamSource(stream);
+    const analyser = audioContext.createAnalyser();
 
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(audioCtx.currentTime + i * 0.45);
-    osc.stop(audioCtx.currentTime + i * 0.45 + 0.8);
+    analyser.fftSize = 1024;
+    mic.connect(analyser);
 
-    musicOscillators.push(osc);
-  });
+    const data = new Uint8Array(analyser.fftSize);
 
-  musicPlaying = true;
-  document.getElementById("musicBtn").innerText = "🎵 Stop music";
-  setTimeout(() => {
-    musicPlaying = false;
-    musicOscillators = [];
-    document.getElementById("musicBtn").innerText = "🎵 Play romantic music";
-  }, 5000);
+    status.innerHTML =
+      "Microphone ready! 💗<br>Blow gently towards the candle...";
+
+    let baseline = 0;
+    let samples = 0;
+    let hits = 0;
+    let calibrated = false;
+    const started = performance.now();
+
+    function listen() {
+      if (blown) return;
+
+      analyser.getByteTimeDomainData(data);
+
+      let sum = 0;
+
+      for (let i = 0; i < data.length; i++) {
+        const value = (data[i] - 128) / 128;
+        sum += value * value;
+      }
+
+      const volume = Math.sqrt(sum / data.length);
+
+      if (!calibrated) {
+        baseline += volume;
+        samples++;
+
+        if (performance.now() - started > 1500) {
+          baseline /= samples;
+          calibrated = true;
+
+          status.innerHTML =
+            "Now make a wish... and blow! 💨❤️";
+        }
+
+        requestAnimationFrame(listen);
+        return;
+      }
+
+      const threshold = Math.max(0.045, baseline * 2.8);
+
+      if (volume > threshold) hits++;
+      else hits = Math.max(0, hits - 2);
+
+      if (hits >= 9) {
+        extinguishCandle();
+        audioContext.close();
+        return;
+      }
+
+      requestAnimationFrame(listen);
+    }
+
+    listen();
+
+  } catch (error) {
+    status.innerText =
+      "Please allow microphone permission in your browser to blow out the candle.";
+  }
 }
 
-function celebrate() {
-  const canvas = document.getElementById("confetti");
+function extinguishCandle() {
+  if (blown) return;
+
+  blown = true;
+
+  document.getElementById("candle")
+    .classList.add("extinguish");
+
+  document.getElementById("status").innerText =
+    "Your wish is travelling to the universe... ✨";
+
+  if (stream) {
+    stream.getTracks().forEach(t => t.stop());
+  }
+
+  playChime();
+
+  setTimeout(() => {
+    document.getElementById("darkness").style.opacity = ".96";
+    document.getElementById("intro").style.opacity = ".1";
+  }, 1100);
+
+  setTimeout(() => {
+    document.getElementById("letter").classList.add("show");
+    fireworks();
+  }, 3200);
+}
+
+// Little magical sound
+function playChime() {
+  try {
+    const ctx = new AudioContext();
+
+    [523.25,659.25,783.99].forEach((freq,i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.frequency.value = freq;
+      osc.type = "sine";
+
+      gain.gain.setValueAtTime(.0001,ctx.currentTime+i*.2);
+      gain.gain.exponentialRampToValueAtTime(
+        .12,ctx.currentTime+i*.2+.05
+      );
+      gain.gain.exponentialRampToValueAtTime(
+        .0001,ctx.currentTime+i*.2+.7
+      );
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(ctx.currentTime+i*.2);
+      osc.stop(ctx.currentTime+i*.2+.8);
+    });
+
+    setTimeout(()=>ctx.close(),2000);
+  } catch(e) {}
+}
+
+// =================================
+// 2. ENTER THE BIRTHDAY JOURNEY
+// =================================
+
+function beginJourney() {
+  document.getElementById("letter").classList.remove("show");
+
+  document.getElementById("darkness").style.opacity = "0";
+
+  document.getElementById("journey").classList.remove("hidden");
+
+  setTimeout(() => {
+    document.getElementById("journey")
+      .scrollIntoView({behavior:"smooth"});
+  },500);
+}
+
+// =================================
+// 3. FLOATING HEARTS
+// =================================
+
+setInterval(() => {
+  if (blown) {
+    if (document.getElementById("final").style.display === "block") return;
+  }
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerText = ["❤️","💕","✨","🌸","💗"][
+    Math.floor(Math.random()*5)
+  ];
+
+  heart.style.left = Math.random()*100+"vw";
+  heart.style.fontSize = 18+Math.random()*20+"px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),9000);
+},500);
+
+// =================================
+// 4. COMPLIMENT STARS
+// =================================
+
+const compliments = [
+  "Your smile can make an ordinary day extraordinary. ❤️",
+  "You are more beautiful when you're being yourself. 🌸",
+  "I love the way your mind works. 🧠💕",
+  "You deserve all the happiness in this universe. ✨",
+  "Never underestimate how special you are. 💗",
+  "My favourite thing about you? Simply being YOU. 🌙"
+];
+
+function compliment(index) {
+  const box = document.getElementById("compliment");
+
+  box.style.opacity = "0";
+
+  setTimeout(() => {
+    box.innerText = compliments[index];
+    box.style.transition = "1s";
+    box.style.opacity = "1";
+  },300);
+}
+
+// =================================
+// 5. CINEMATIC MEMORY SLIDESHOW
+// =================================
+
+let currentSlide = 0;
+
+const slides = document.querySelectorAll(".slide");
+
+function changeSlide(direction) {
+  slides[currentSlide].classList.remove("active");
+
+  currentSlide =
+    (currentSlide + direction + slides.length) % slides.length;
+
+  slides[currentSlide].classList.add("active");
+}
+
+// Automatically change photos every 5 seconds
+setInterval(() => {
+  if (!document.getElementById("journey").classList.contains("hidden")) {
+    changeSlide(1);
+  }
+},5000);
+
+// =================================
+// 6. MYSTERY GIFT BOXES
+// =================================
+
+const gifts = [
+  "🎉 SURPRISE! Your birthday gift is unlimited hugs, kisses and laughter. ❤️",
+
+  "😂 JOKE! You're officially one year older, but don't worry... your cuteness is still suspiciously high. 😘",
+
+  "💌 SECRET! If I could gift you anything, I'd gift you the ability to see yourself through my eyes. You'd know how special you are."
+];
+
+const openedGifts = new Set();
+
+function openGift(index) {
+  const message = document.getElementById("giftMessage");
+
+  if (openedGifts.has(index)) {
+    message.innerText = "You already opened this gift! Choose another one. 💗";
+    return;
+  }
+
+  openedGifts.add(index);
+
+  message.style.opacity = "0";
+
+  setTimeout(() => {
+    message.innerText = gifts[index];
+    message.style.transition = "1s";
+    message.style.opacity = "1";
+  },300);
+
+  const giftElements = document.querySelectorAll(".gift");
+  giftElements[index].innerHTML =
+    "💖<span>Opened!</span>";
+
+  if (openedGifts.size === 3) {
+    setTimeout(() => {
+      message.innerText =
+        "You opened all three gifts! Your biggest gift is my wish for your happiness. ❤️";
+    },2500);
+  }
+}
+
+// =================================
+// 7. VIRTUAL HUG
+// =================================
+
+function giveHug() {
+  const heart = document.getElementById("hugHeart");
+
+  heart.classList.remove("hugging");
+
+  void heart.offsetWidth;
+
+  heart.classList.add("hugging");
+
+  document.getElementById("hugMessage").innerHTML =
+    "🤗 BIGGEST HUG DELIVERED! ❤️<br>Imagine me hugging you really, really tightly. 💗";
+}
+
+// =================================
+// 8. FINAL NIGHT SKY
+// =================================
+
+function showFinal() {
+  document.getElementById("journey").classList.add("hidden");
+
+  const final = document.getElementById("final");
+
+  final.style.display = "block";
+
+  // Create hundreds of tiny stars
+  for (let i=0; i<130; i++) {
+    const star = document.createElement("div");
+
+    star.className = "skyStar";
+    star.innerText = "✦";
+
+    star.style.left = Math.random()*100+"%";
+    star.style.top = Math.random()*100+"%";
+    star.style.fontSize = (5+Math.random()*12)+"px";
+    star.style.animationDelay = Math.random()*3+"s";
+
+    final.appendChild(star);
+  }
+
+  fireworks();
+
+  final.scrollIntoView({behavior:"smooth"});
+}
+
+// =================================
+// 9. FIREWORKS
+// =================================
+
+function fireworks() {
+  const canvas = document.getElementById("fireworks");
   const ctx = canvas.getContext("2d");
+
   canvas.width = innerWidth;
   canvas.height = innerHeight;
 
-  const particles = Array.from({length:180}, () => ({
-    x: Math.random()*canvas.width,
-    y: -20,
-    size: Math.random()*7+3,
-    speed: Math.random()*5+2,
-    color: ["#ff4c9b","#ffdc75","#ffffff","#a78bfa"][Math.floor(Math.random()*4)]
-  }));
+  let particles = [];
 
-  function draw() {
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    particles.forEach(p => {
-      ctx.fillStyle = p.color;
-      ctx.fillRect(p.x,p.y,p.size,p.size);
-      p.y += p.speed;
-      p.x += Math.sin(p.y/20);
-    });
-    if (particles.some(p=>p.y<canvas.height+20)) requestAnimationFrame(draw);
-    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  for (let i=0; i<10; i++) {
+    const x = Math.random()*canvas.width;
+    const y = Math.random()*canvas.height*.65;
+
+    for (let j=0; j<40; j++) {
+      const angle = Math.PI*2*j/40;
+      const speed = 1+Math.random()*4;
+
+      particles.push({
+        x,y,
+        vx:Math.cos(angle)*speed,
+        vy:Math.sin(angle)*speed,
+        life:100,
+        color:["#ff75b5","#ffe68a","#ffffff","#c9a5ff"][
+          Math.floor(Math.random()*4)
+        ]
+      });
+    }
   }
-  draw();
+
+  function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += .025;
+      p.life--;
+
+      ctx.globalAlpha = Math.max(0,p.life/100);
+      ctx.fillStyle = p.color;
+
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,2,0,Math.PI*2);
+      ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+
+    particles = particles.filter(p=>p.life>0);
+
+    if (particles.length) requestAnimationFrame(animate);
+  }
+
+  animate();
 }
 
-// Floating hearts
-setInterval(() => {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerHTML = ["❤️","💗","💕","✨","🌸"][Math.floor(Math.random()*5)];
-  heart.style.left = Math.random()*100+"vw";
-  heart.style.fontSize = (15+Math.random()*25)+"px";
-  heart.style.animationDuration = (5+Math.random()*5)+"s";
-  document.body.appendChild(heart);
-  setTimeout(()=>heart.remove(),10000);
-}, 450);
+// Start microphone automatically
+startListening();
+
 </script>
 </body>
 </html>
